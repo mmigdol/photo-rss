@@ -39,6 +39,10 @@ function urlJoin(base, ...parts) {
   return [trimmedBase, ...cleanParts].join("/");
 }
 
+function forceHttp(url) {
+  return String(url || "").replace(/^https:\/\//i, "http://");
+}
+
 function titleFromFilename(fileName) {
   return path
     .basename(fileName, path.extname(fileName))
@@ -96,7 +100,7 @@ const limitedPhotos = photos.slice(0, Number(config.limit ?? 50));
 const now = new Date();
 const siteTitle = config.title || "Photo RSS";
 const siteDescription = config.description || "A static photo feed.";
-const siteUrl = config.baseUrl || "";
+const siteUrl = forceHttp(config.baseUrl);
 const feedUrl = urlJoin(siteUrl, "feed.xml");
 
 const rssItems = limitedPhotos

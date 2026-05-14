@@ -6,7 +6,7 @@ Static photo RSS feed for GitHub Pages.
 
 1. Put image files in `photos/`.
 2. Edit `site.config.json`:
-   - `baseUrl`: your GitHub Pages URL, for example `https://USERNAME.github.io/photo-rss`
+   - `baseUrl`: your GitHub Pages URL, for example `http://USERNAME.github.io/photo-rss`
    - `title`, `description`, and `author`
 3. Optionally add titles/descriptions in `photos/photos.json`.
 4. Generate the site files:
@@ -20,13 +20,13 @@ npm run build
 Your feed will be available at:
 
 ```text
-https://mmigdol.github.io/photo-rss/feed.xml
+http://mmigdol.github.io/photo-rss/feed.xml
 ```
 
 The random slideshow will be available at:
 
 ```text
-https://mmigdol.github.io/photo-rss/slideshow.html
+http://mmigdol.github.io/photo-rss/slideshow.html
 ```
 
 For local viewing:
