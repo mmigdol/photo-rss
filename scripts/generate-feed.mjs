@@ -198,6 +198,8 @@ const html = `<!doctype html>
       }
 
       .feed-link {
+        display: flex;
+        gap: 12px;
         white-space: nowrap;
       }
 
@@ -243,7 +245,8 @@ const html = `<!doctype html>
         }
 
         .feed-link {
-          display: inline-block;
+          display: flex;
+          flex-wrap: wrap;
           margin-top: 14px;
         }
       }
@@ -256,7 +259,10 @@ const html = `<!doctype html>
           <h1>${htmlEscape(siteTitle)}</h1>
           <p>${htmlEscape(siteDescription)}</p>
         </div>
-        <a class="feed-link" href="feed.xml">RSS feed</a>
+        <nav class="feed-link" aria-label="Site links">
+          <a href="slideshow.html">Slideshow</a>
+          <a href="feed.xml">RSS feed</a>
+        </nav>
       </header>
       ${
         galleryItems

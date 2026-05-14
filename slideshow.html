@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo Slideshow</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #08090b;
+        color: #f7f7f3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        background: #08090b;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      header,
+      footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px clamp(16px, 3vw, 32px);
+      }
+
+      header {
+        background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), transparent);
+      }
+
+      footer {
+        background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+      }
+
+      h1,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 1rem;
+        font-weight: 650;
+      }
+
+      .meta {
+        display: grid;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .title {
+        overflow: hidden;
+        font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .description,
+      .status {
+        color: rgb(247 247 243 / 0.72);
+        font-size: 0.92rem;
+      }
+
+      .stage {
+        position: relative;
+        display: grid;
+        min-height: 0;
+        place-items: center;
+        padding: 0 clamp(12px, 2vw, 24px);
+      }
+
+      .photo {
+        max-width: 100%;
+        max-height: calc(100vh - 148px);
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 280ms ease;
+      }
+
+      .photo.is-visible {
+        opacity: 1;
+      }
+
+      .empty {
+        max-width: 520px;
+        padding: 24px;
+        border: 1px solid rgb(255 255 255 / 0.16);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 0.06);
+        color: rgb(247 247 243 / 0.82);
+        text-align: center;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      button,
+      select,
+      a {
+        height: 36px;
+        border: 1px solid rgb(255 255 255 / 0.18);
+        border-radius: 6px;
+        background: rgb(255 255 255 / 0.1);
+        color: #f7f7f3;
+        font: inherit;
+      }
+
+      button,
+      a {
+        display: inline-grid;
+        min-width: 36px;
+        place-items: center;
+        padding: 0 10px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      select {
+        padding: 0 8px;
+      }
+
+      button:hover,
+      select:hover,
+      a:hover {
+        background: rgb(255 255 255 / 0.17);
+      }
+
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #82b7ff;
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          overflow: auto;
+        }
+
+        main {
+          min-height: 100svh;
+        }
+
+        header,
+        footer {
+          align-items: start;
+        }
+
+        footer {
+          display: grid;
+        }
+
+        .controls {
+          flex-wrap: wrap;
+        }
+
+        .photo {
+          max-height: calc(100svh - 190px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Photo Slideshow</h1>
+        <a href="feed.xml" aria-label="Open RSS feed">RSS</a>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <img class="photo" alt="">
+        <p class="empty" hidden>No photos were found in feed.xml.</p>
+      </section>
+
+      <footer>
+        <div class="meta">
+          <p class="title">Loading feed...</p>
+          <p class="description"></p>
+        </div>
+        <div class="controls">
+          <button type="button" data-action="previous" aria-label="Previous photo">‹</button>
+          <button type="button" data-action="toggle" aria-label="Pause slideshow">Pause</button>
+          <button type="button" data-action="next" aria-label="Next photo">›</button>
+          <select aria-label="Slide duration">
+            <option value="3000">3s</option>
+            <option value="5000" selected>5s</option>
+            <option value="8000">8s</option>
+            <option value="12000">12s</option>
+          </select>
+          <span class="status"></span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const image = document.querySelector(".photo");
+      const empty = document.querySelector(".empty");
+      const title = document.querySelector(".title");
+      const description = document.querySelector(".description");
+      const status = document.querySelector(".status");
+      const duration = document.querySelector("select");
+      const toggleButton = document.querySelector('[data-action="toggle"]');
+
+      let photos = [];
+      let index = 0;
+      let playing = true;
+      let timer = null;
+
+      function text(node, selector) {
+        return node.querySelector(selector)?.textContent?.trim() || "";
+      }
+
+      function firstAttribute(node, selectors, attribute) {
+        for (const selector of selectors) {
+          const value = node.querySelector(selector)?.getAttribute(attribute);
+          if (value) return value;
+        }
+
+        return "";
+      }
+
+      function photoUrl(url) {
+        const parsed = new URL(url, location.href);
+        const localHostnames = new Set(["localhost", "127.0.0.1", "[::1]"]);
+        const marker = "/photos/";
+
+        if (localHostnames.has(location.hostname) && parsed.pathname.includes(marker)) {
+          return `photos/${parsed.pathname.split(marker).pop()}`;
+        }
+
+        return parsed.href;
+      }
+
+      function shuffle(items) {
+        const shuffled = [...items];
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        return shuffled;
+      }
+
+      function schedule() {
+        clearTimeout(timer);
+        if (!playing || photos.length < 2) return;
+        timer = setTimeout(() => show(index + 1), Number(duration.value));
+      }
+
+      function show(nextIndex) {
+        if (!photos.length) return;
+        index = (nextIndex + photos.length) % photos.length;
+        const photo = photos[index];
+
+        image.classList.remove("is-visible");
+        image.onload = () => image.classList.add("is-visible");
+        image.src = photo.url;
+        image.alt = photo.title;
+        title.textContent = photo.title;
+        description.textContent = photo.description;
+        status.textContent = `${index + 1} / ${photos.length}`;
+        schedule();
+      }
+
+      async function loadFeed() {
+        const response = await fetch("feed.xml", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Feed request failed: ${response.status}`);
+
+        const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+        const items = [...xml.querySelectorAll("item")];
+        photos = shuffle(
+          items
+            .map((item) => ({
+              title: text(item, "title") || "Untitled photo",
+              description: text(item, "media\\:description, description"),
+              url: photoUrl(firstAttribute(item, ["enclosure", "media\\:content"], "url") || text(item, "link"))
+            }))
+            .filter((photo) => photo.url)
+        );
+
+        if (!photos.length) {
+          image.hidden = true;
+          empty.hidden = false;
+          title.textContent = "No photos";
+          description.textContent = "Add images to photos/, run npm run build, then reload this page.";
+          status.textContent = "0 / 0";
+          return;
+        }
+
+        show(0);
+      }
+
+      document.querySelector('[data-action="previous"]').addEventListener("click", () => show(index - 1));
+      document.querySelector('[data-action="next"]').addEventListener("click", () => show(index + 1));
+      toggleButton.addEventListener("click", () => {
+        playing = !playing;
+        toggleButton.textContent = playing ? "Pause" : "Play";
+        toggleButton.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+        schedule();
+      });
+      duration.addEventListener("change", schedule);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") show(index - 1);
+        if (event.key === "ArrowRight") show(index + 1);
+        if (event.key === " ") {
+          event.preventDefault();
+          toggleButton.click();
+        }
+      });
+
+      loadFeed().catch((error) => {
+        image.hidden = true;
+        empty.hidden = false;
+        title.textContent = "Could not load feed.xml";
+        description.textContent = error.message;
+      });
+    </script>
+  </body>
+</html>

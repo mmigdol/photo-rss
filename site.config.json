@@ -4,5 +4,5 @@
   "author": "Photo RSS",
   "baseUrl": "https://mmigdol.github.io/photo-rss",
   "language": "en-us",
-  "limit": 50
+  "limit": 500
 }

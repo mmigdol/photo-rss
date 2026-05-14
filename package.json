@@ -1,9 +1,10 @@
 {
   "scripts": {
-    "build": "node scripts/generate-feed.mjs"
+    "build": "node scripts/generate-feed.mjs",
+    "import:google-photos": "node scripts/import-google-photos.mjs",
+    "serve": "node scripts/server.mjs"
   },
   "engines": {
     "node": ">=18"
   }
 }
-

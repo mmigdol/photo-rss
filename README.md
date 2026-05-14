@@ -20,7 +20,19 @@ npm run build
 Your feed will be available at:
 
 ```text
-https://USERNAME.github.io/photo-rss/feed.xml
+https://mmigdol.github.io/photo-rss/feed.xml
+```
+
+The random slideshow will be available at:
+
+```text
+https://mmigdol.github.io/photo-rss/slideshow.html
+```
+
+For local viewing:
+
+```sh
+npm run serve
 ```
 
 ## Photo Metadata
@@ -38,4 +50,3 @@ https://USERNAME.github.io/photo-rss/feed.xml
 ```
 
 If metadata is missing, the generator uses the file name as the title and the file modified time as the publish date.
-
