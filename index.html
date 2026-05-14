@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo RSS</title>
+    <meta name="description" content="A static photo feed hosted on GitHub Pages.">
+    <link rel="alternate" type="application/rss+xml" title="Photo RSS" href="feed.xml">
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: Canvas;
+        color: CanvasText;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1;
+      }
+
+      p {
+        margin: 0;
+        max-width: 60ch;
+        color: color-mix(in srgb, CanvasText 72%, Canvas);
+      }
+
+      a {
+        color: LinkText;
+      }
+
+      .feed-link {
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 6px;
+        background: color-mix(in srgb, CanvasText 8%, Canvas);
+      }
+
+      figcaption {
+        display: grid;
+        gap: 2px;
+        padding: 8px 0 0;
+        font-size: 0.95rem;
+      }
+
+      figcaption span {
+        color: color-mix(in srgb, CanvasText 68%, Canvas);
+      }
+
+      .empty {
+        padding: 32px 0;
+        border-top: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+        color: color-mix(in srgb, CanvasText 72%, Canvas);
+      }
+
+      @media (max-width: 640px) {
+        header {
+          display: block;
+        }
+
+        .feed-link {
+          display: inline-block;
+          margin-top: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Photo RSS</h1>
+          <p>A static photo feed hosted on GitHub Pages.</p>
+        </div>
+        <a class="feed-link" href="feed.xml">RSS feed</a>
+      </header>
+      <p class="empty">Add image files to the photos folder, then run npm run build.</p>
+    </main>
+  </body>
+</html>

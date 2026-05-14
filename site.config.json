@@ -1,0 +1,8 @@
+{
+  "title": "Photo RSS",
+  "description": "A static photo feed hosted on GitHub Pages.",
+  "author": "Photo RSS",
+  "baseUrl": "https://mmigdol.github.io/photo-rss",
+  "language": "en-us",
+  "limit": 50
+}

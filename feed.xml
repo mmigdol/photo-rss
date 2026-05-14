@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Photo RSS</title>
+    <link>https://mmigdol.github.io/photo-rss</link>
+    <description>A static photo feed hosted on GitHub Pages.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 14 May 2026 03:11:57 GMT</lastBuildDate>
+    <generator>photo-rss static generator</generator>
+    <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://mmigdol.github.io/photo-rss/feed.xml" rel="self" type="application/rss+xml" />
+
+  </channel>
+</rss>

@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "node scripts/generate-feed.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+
